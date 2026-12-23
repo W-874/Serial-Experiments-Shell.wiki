@@ -1,49 +1,49 @@
-<!-- SES Wiki | scripts/wiki.py | sha256=c5e0294ff5af66d2a03baa7f836ebe942ba32a6041efdb6107b180ca7af01076 | Modules.md -->
-# Modules
+<!-- SES Wiki | scripts/wiki.py | sha256=f9d92468435382aea0cf2e2149edb66cb8d45379a4ab95ede482f09e83eede9d | Modules.md -->
+# Features and modules
 
-[简体中文](https://github.com/W-874/Serial-Experiments-Shell/wiki/Modules-zh-CN) · [Manual](https://github.com/W-874/Serial-Experiments-Shell/wiki/Home) · [Configuration](https://github.com/W-874/Serial-Experiments-Shell/wiki/Configuration) · [CLI and IPC](https://github.com/W-874/Serial-Experiments-Shell/wiki/CLI-and-IPC)
+[简体中文](https://github.com/W-874/Serial-Experiments-Shell/wiki/Modules-zh-CN) · [Manual](https://github.com/W-874/Serial-Experiments-Shell/wiki/Home) · [Bar layout](https://github.com/W-874/Serial-Experiments-Shell/wiki/Bar) · [Panel controls](https://github.com/W-874/Serial-Experiments-Shell/wiki/Panels) · [Shortcuts](https://github.com/W-874/Serial-Experiments-Shell/wiki/Compositors)
 
-Start with the [clock and calendar](https://github.com/W-874/Serial-Experiments-Shell/blob/main/examples/configs/clock.toml) for a small bar, [standalone panels](https://github.com/W-874/Serial-Experiments-Shell/blob/main/examples/standalone.toml) to keep your current bar, or the [daily desktop](https://github.com/W-874/Serial-Experiments-Shell/blob/main/examples/daily.toml) to try the full shell. The last example enables clipboard history, notifications, the tray and wallpaper. Check who already provides those roles before starting it.
+Start with the [default bar](https://github.com/W-874/Serial-Experiments-Shell/wiki/Gallery), a [clock and calendar](https://github.com/W-874/Serial-Experiments-Shell/blob/main/examples/configs/clock.toml) or [panels alongside another bar](https://github.com/W-874/Serial-Experiments-Shell/blob/main/examples/standalone.toml).
 
-## Find a module
+Use the **module ID** under `[modules]` in [config.toml](https://github.com/W-874/Serial-Experiments-Shell/wiki/Configuration). For example, `audio = false` turns off playback controls everywhere. To keep the panel on a shortcut, leave audio enabled and remove it from `bar.right`.
 
-Use the ID in `[modules]`. **Default** describes the configuration before checking the backend, devices and permissions. **Panel** gives the argument to `ses open` or `ses toggle`. **Topic** gives the argument to `ses get` or `ses subscribe`. A dash means that interface is absent.
+The **panel** column gives the names for `ses open` and `ses toggle`. **Topic** lists the names you can use with `ses get` and `ses subscribe`. A dash means there's no separate command of that kind.
 
-| Guide and ID | Default | Entry point | Panel | Topic |
-|---|---|---|---|---|
-| [Launcher](https://github.com/W-874/Serial-Experiments-Shell/wiki/Launcher) and [desktop actions](https://github.com/W-874/Serial-Experiments-Shell/wiki/Launcher#desktop-actions) · `launcher` | On | Left | `launcher` | — |
-| [Workspaces](https://github.com/W-874/Serial-Experiments-Shell/wiki/Bar#workspaces) · `workspaces` | On | Left | — | — |
-| [Window title](https://github.com/W-874/Serial-Experiments-Shell/wiki/Bar#window-title) · `window-title` | On | Left | — | — |
-| [Clock](https://github.com/W-874/Serial-Experiments-Shell/wiki/Bar#clock) and [hub](https://github.com/W-874/Serial-Experiments-Shell/wiki/Panels#hub) · `clock` | On | Center | `clock` or `hub` | — |
-| [Calendar](https://github.com/W-874/Serial-Experiments-Shell/wiki/Panels#calendar) · `calendar` | On | Hub | `calendar` | — |
-| [Media and MPRIS](https://github.com/W-874/Serial-Experiments-Shell/wiki/Media) · `media` | On | Hub | `media` | `media` |
-| [Notifications](https://github.com/W-874/Serial-Experiments-Shell/wiki/Notifications), [history](https://github.com/W-874/Serial-Experiments-Shell/wiki/Notifications#notification-history) and [do not disturb](https://github.com/W-874/Serial-Experiments-Shell/wiki/Notifications#do-not-disturb-and-popup-timing) · `notifications` | Off | Hub and popups | `notifications` | `notifications` |
-| [Bluetooth](https://github.com/W-874/Serial-Experiments-Shell/wiki/Radios#bluetooth) · `bluetooth` | On | Right | `bluetooth` | `bluetooth` |
-| [Network](https://github.com/W-874/Serial-Experiments-Shell/wiki/Radios#network) · `network` | On | Right | `network` | `network` |
-| [Audio](https://github.com/W-874/Serial-Experiments-Shell/wiki/Audio) and [per-app volume](https://github.com/W-874/Serial-Experiments-Shell/wiki/Audio#per-application-volume) · `audio` | On | Right | `audio` | `audio` |
-| [Microphone](https://github.com/W-874/Serial-Experiments-Shell/wiki/Audio#microphone) · `microphone` | On | Control center | `microphone` | `microphone` |
-| [Brightness](https://github.com/W-874/Serial-Experiments-Shell/wiki/Power#brightness) · `brightness` | On | Right | `brightness` | `brightness` |
-| [Battery](https://github.com/W-874/Serial-Experiments-Shell/wiki/Power#battery) · `battery` | On | Right | `battery` | `battery` |
-| [Power profiles](https://github.com/W-874/Serial-Experiments-Shell/wiki/Power#power-profiles) · `power-profiles` | Off | Battery panel | `power-profiles` | `power-profiles` |
-| [Control center](https://github.com/W-874/Serial-Experiments-Shell/wiki/Panels#control-center) · `control-center` | On | Right | `control-center` | — |
-| [Session menu](https://github.com/W-874/Serial-Experiments-Shell/wiki/Session#session-menu) · `power` | On | Right | `power` or `session` | `session` |
-| [Lock request](https://github.com/W-874/Serial-Experiments-Shell/wiki/Session#lock-requests) · `lock` | On | Control center and session menu | `lock` | — |
-| [Display hint](https://github.com/W-874/Serial-Experiments-Shell/wiki/Panels#display-and-keyboard-hints) · `display` | On | Control center | — | — |
-| [Keyboard hint](https://github.com/W-874/Serial-Experiments-Shell/wiki/Panels#display-and-keyboard-hints) · `keyboard` | On | Control center | — | — |
-| [Night light simulation](https://github.com/W-874/Serial-Experiments-Shell/wiki/Panels#night-light-simulation) · `night-light` | On, mock only | Control center and brightness panel | — | — |
-| [Nearby demo](https://github.com/W-874/Serial-Experiments-Shell/wiki/Panels#nearby-demo) · `nearby` | Extension off | Control center if enabled | `nearby` | — |
-| [System tray](https://github.com/W-874/Serial-Experiments-Shell/wiki/Tray) · `tray` | Off | Right or control center | `tray` | `tray` |
-| [Clipboard history](https://github.com/W-874/Serial-Experiments-Shell/wiki/Clipboard) and [privacy](https://github.com/W-874/Serial-Experiments-Shell/wiki/Clipboard#clipboard-privacy) · `clipboard` | Off | Right or control center | `clipboard` | — |
-| [On-screen display](https://github.com/W-874/Serial-Experiments-Shell/wiki/Displays#on-screen-display) · `osd` | Off | Level changes | — | — |
-| [Wallpaper](https://github.com/W-874/Serial-Experiments-Shell/wiki/Displays#wallpaper) · `wallpaper` | Off | Background layer | — | — |
+## Enabled by default
 
-The [bar](https://github.com/W-874/Serial-Experiments-Shell/wiki/Bar#arrange-the-bar) has its own `[bar]` table. [Multiple outputs](https://github.com/W-874/Serial-Experiments-Shell/wiki/Displays) use named `[outputs]` entries. The [hub and control center](https://github.com/W-874/Serial-Experiments-Shell/wiki/Panels) serve different purposes. Click the time for your calendar, player and notifications. Use the control center for device controls and shortcuts.
+What you see depends on the compositor, available devices and the space on each display. Click the time to open the hub. The control center gathers shortcuts that don't fit on the bar.
 
-## Show, hide or disable
+| Feature | Module ID | Where to find it | Panel | Topic |
+| --- | --- | --- | --- | --- |
+| [Application launcher](https://github.com/W-874/Serial-Experiments-Shell/wiki/Launcher) | `launcher` | Left | `launcher` | — |
+| [Workspaces](https://github.com/W-874/Serial-Experiments-Shell/wiki/Bar) | `workspaces` | Left | — | — |
+| [Window title](https://github.com/W-874/Serial-Experiments-Shell/wiki/Bar) | `window-title` | Left | — | — |
+| [Clock and hub](https://github.com/W-874/Serial-Experiments-Shell/wiki/Panels) | `clock` | Center | `clock` or `hub` | — |
+| [Calendar](https://github.com/W-874/Serial-Experiments-Shell/wiki/Panels) | `calendar` | Hub | `calendar` | — |
+| [Media player](https://github.com/W-874/Serial-Experiments-Shell/wiki/Media) | `media` | Hub | `media` | `media` |
+| [Bluetooth](https://github.com/W-874/Serial-Experiments-Shell/wiki/Radios) | `bluetooth` | Right | `bluetooth` | `bluetooth` |
+| [Network](https://github.com/W-874/Serial-Experiments-Shell/wiki/Radios) | `network` | Right | `network` | `network` |
+| [Volume and playback streams](https://github.com/W-874/Serial-Experiments-Shell/wiki/Audio) | `audio` | Right | `audio` | `audio` |
+| [Microphone](https://github.com/W-874/Serial-Experiments-Shell/wiki/Audio) | `microphone` | Control center | `microphone` | `microphone` |
+| [Backlight](https://github.com/W-874/Serial-Experiments-Shell/wiki/Power) | `brightness` | Right | `brightness` | `brightness` |
+| [Battery](https://github.com/W-874/Serial-Experiments-Shell/wiki/Power) | `battery` | Right | `battery` | `battery` |
+| [Control center](https://github.com/W-874/Serial-Experiments-Shell/wiki/Panels) | `control-center` | Right | `control-center` | — |
+| [Session menu](https://github.com/W-874/Serial-Experiments-Shell/wiki/Session) | `power` | Right | `power` or `session` | `session` |
+| [Lock screen](https://github.com/W-874/Serial-Experiments-Shell/wiki/Session) | `lock` | Session menu and control center | `lock` | — |
+| [Display settings hint](https://github.com/W-874/Serial-Experiments-Shell/wiki/Panels) | `display` | Control center | — | — |
+| [Keyboard settings hint](https://github.com/W-874/Serial-Experiments-Shell/wiki/Panels) | `keyboard` | Control center | — | — |
 
-- Removing `audio` from `bar.right` leaves its panel available. Automatic collection can put it in the control center. Excluding it there still permits `ses open audio`.
-- Setting `modules.audio = false` disables that module everywhere. `microphone` has its own switch, even though the two share a sound server.
-- Setting `bar.enable = false` keeps independent panels and enabled background roles. A hidden icon does not stop clipboard collection or release a notification service name.
-- A module can be idle until an output, panel, OSD or IPC client needs it. Check `ses stats` for the running instance and see the [configuration guide](https://github.com/W-874/Serial-Experiments-Shell/wiki/Configuration) for file selection and reload rules.
+## Optional features
 
-Each TOML block is valid as a separate file. When combining examples, merge keys into existing tables and keep any required asset settings. When trying an unfamiliar setup, use a spare Wayland session. `--mock` simulates devices but still creates real Wayland surfaces. `--read-only` limits native actions but can still display private titles, wallpaper and level changes.
+The [daily desktop example](https://github.com/W-874/Serial-Experiments-Shell/blob/main/examples/daily.toml) brings several of these together. If another program already handles notifications, the clipboard or the desktop background, pick the parts you want from the individual guides. Turning off the bar leaves enabled services running.
+
+| Feature | Module ID | Where to find it | Panel | Topic |
+| --- | --- | --- | --- | --- |
+| [Notifications and history](https://github.com/W-874/Serial-Experiments-Shell/wiki/Notifications) | `notifications` | Hub and popups | `notifications` | `notifications` |
+| [System tray](https://github.com/W-874/Serial-Experiments-Shell/wiki/Tray) | `tray` | Right or control center | `tray` | `tray` |
+| [Clipboard history](https://github.com/W-874/Serial-Experiments-Shell/wiki/Clipboard) | `clipboard` | Right or control center | `clipboard` | — |
+| [Power profiles](https://github.com/W-874/Serial-Experiments-Shell/wiki/Power) | `power-profiles` | Battery panel | `power-profiles` | `power-profiles` |
+| [Wallpaper](https://github.com/W-874/Serial-Experiments-Shell/wiki/Displays) | `wallpaper` | Desktop background | — | — |
+| [On-screen display](https://github.com/W-874/Serial-Experiments-Shell/wiki/Displays) | `osd` | Volume or brightness change | — | — |
+
+[Choosing what runs in the background](https://github.com/W-874/Serial-Experiments-Shell/wiki/Cookbook) · [All configuration fields](https://github.com/W-874/Serial-Experiments-Shell/wiki/Fields) · [Command line](https://github.com/W-874/Serial-Experiments-Shell/wiki/CLI-and-IPC)

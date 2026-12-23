@@ -1,51 +1,44 @@
-<!-- SES Wiki | scripts/wiki.py | sha256=33e54d8e901774e7e29207ffd8165bdedbe42f320f8b5f214fc80cc4b9db02c4 | Overview.md -->
+<!-- SES Wiki | scripts/wiki.py | sha256=9935da5eccd7f964c516c9e337481da3706da2ffc1e61a69c1eff5cf6f900b40 | Overview.md -->
 # What is SES?
 
-[简体中文](https://github.com/W-874/Serial-Experiments-Shell/wiki/Overview-zh-CN) · [Home](https://github.com/W-874/Serial-Experiments-Shell/wiki/Home) · [Installation](https://github.com/W-874/Serial-Experiments-Shell/wiki/Installation) · [Gallery](https://github.com/W-874/Serial-Experiments-Shell/wiki/Gallery)
+[简体中文](https://github.com/W-874/Serial-Experiments-Shell/wiki/Overview-zh-CN) · [Manual](https://github.com/W-874/Serial-Experiments-Shell/wiki/Home) · [Installation](https://github.com/W-874/Serial-Experiments-Shell/wiki/Installation) · [Gallery](https://github.com/W-874/Serial-Experiments-Shell/wiki/Gallery) · [Glossary](https://github.com/W-874/Serial-Experiments-Shell/wiki/Glossary)
 
-Serial Experiments Shell (SES) is a Wayland client written in Rust. It draws a top bar, panels and optional desktop layers. A single foreground process can show a clock or run a launcher, media controls, tray, notifications, wallpaper and clipboard history. Most interface labels are in Simplified Chinese. Both manuals use the exact English names accepted by TOML and the CLI.
+Serial Experiments Shell is a Wayland desktop shell written in Rust. A single `ses daemon` process draws a top bar and panels across your monitors. Choose a layout in TOML, or generate one with [Nix](https://github.com/W-874/Serial-Experiments-Shell/wiki/Nix).
 
-## Choose what runs
+If you use [a clock and calendar](https://github.com/W-874/Serial-Experiments-Shell/blob/main/examples/configs/clock.toml), the only button you see is the time. A [laptop layout](https://github.com/W-874/Serial-Experiments-Shell/blob/main/examples/configs/laptop.toml) adds battery and brightness controls. You can also [keep your current bar](https://github.com/W-874/Serial-Experiments-Shell/wiki/Migration) and bind a key to `ses toggle launcher`.
 
-| Starting point | Result | What to check |
-|---|---|---|
-| [Clock](https://github.com/W-874/Serial-Experiments-Shell/blob/main/examples/configs/clock.toml) | Time on the bar, calendar on click | A second bar may reserve more space. |
-| [Standalone](https://github.com/W-874/Serial-Experiments-Shell/blob/main/examples/standalone.toml) with `--read-only` | On-demand panels, no bar | Keep existing desktop services. Panels request keyboard focus. |
-| [Workstation](https://github.com/W-874/Serial-Experiments-Shell/blob/main/examples/configs/workstation.toml) or [laptop](https://github.com/W-874/Serial-Experiments-Shell/blob/main/examples/configs/laptop.toml) | Device controls suited to the machine | Check which hardware and services report state. |
-| [Daily shell](https://github.com/W-874/Serial-Experiments-Shell/blob/main/examples/daily.toml) | Bar and background roles, including clipboard history | Read the [migration checklist](https://github.com/W-874/Serial-Experiments-Shell/wiki/Migration) before allowing it to handle personal data or own services. |
+## Common questions
 
-Edit a TOML file or generate one with [Nix](https://github.com/W-874/Serial-Experiments-Shell/wiki/Nix). A layout chooses visible items. A module switch determines whether a feature is available. For example, removing audio from the bar keeps the panel callable. Setting `modules.audio = false` disables it. Notifications, clipboard history, tray, OSD, wallpaper and power profiles are off by default.
+### Which compositor do I need?
 
-SES waits for protocol events, input and deadlines. The clock schedules a minute boundary. A playing track can need more frequent updates. Service subscriptions depend on enabled modules and their consumers. For a low-memory machine, start with the clock, add one control at a time and [measure the same workload](https://github.com/W-874/Serial-Experiments-Shell/wiki/Performance). Large wallpapers and additional outputs need more buffers.
+SES runs as a client of a Wayland compositor with layer-shell support. The most extensively exercised setups are Sway and niri on x86-64 Linux. Your compositor still arranges windows, assigns workspaces, configures monitors and handles global shortcuts. [Protocol support](https://github.com/W-874/Serial-Experiments-Shell/wiki/Compositors) determines which workspace and title features appear.
 
-## What the desktop provides
+You can use SES without NixOS or a systemd user service. The [session menu](https://github.com/W-874/Serial-Experiments-Shell/wiki/Session), brightness changes and some application launch methods have additional requirements. Keep a working lock screen and authentication agents.
 
-- A **compositor** places windows, handles workspaces, drives displays and owns global shortcuts. Bind `ses toggle launcher` there. SES can request a workspace change when the compositor exposes that operation. Configure monitor layout and input devices in the compositor.
-- For a live bar, use a **Linux Wayland session** with a usable output, shared memory and layer-shell. The renderer draws on the CPU. SES has no vendor-specific GPU requirement. The compositor can have its own requirements. X11 alone cannot host the daemon.
-- Install fonts with the glyphs you want, including CJK and icons. See [build and runtime requirements](https://github.com/W-874/Serial-Experiments-Shell/wiki/Installation). A clock does not need an audio server. An audio slider needs PulseAudio or a compatible server. Wi-Fi and Bluetooth depend on NetworkManager and BlueZ. See [module requirements](https://github.com/W-874/Serial-Experiments-Shell/wiki/Modules).
-- Start `ses daemon` from a terminal or compositor without a systemd user service. The optional managed service, logind controls and some launcher paths have [additional requirements](https://github.com/W-874/Serial-Experiments-Shell/wiki/Launcher). Keep your external screen locker and authentication agents. NixOS is optional.
+### Can I use the panels without a bar?
 
-## Questions before a trial
+Yes. Set `enable = false` under `[bar]`. Start SES and run `ses toggle audio` or `ses toggle hub`. To remove a feature entirely, use its [module switch](https://github.com/W-874/Serial-Experiments-Shell/wiki/Configuration). New installations leave notifications, the tray, clipboard history, wallpaper, on-screen indicators and power profiles off.
 
-**What has been tested?** Tests exercise virtual outputs on headless Sway and nested niri, including keyboard focus, IPC and selected protocols. Nix builds run on x86-64 Linux. Check the [protocol matrix](https://github.com/W-874/Serial-Experiments-Shell/wiki/Compositors) for limits. AArch64 hardware, River, Hyprland, physical suspend and long-running desktop replacement still need validation.
+### Can I move my Waybar or Quickshell configuration over?
 
-**How do I try it safely?** `ses render hub` writes a PNG with simulated data. `--mock` uses simulated devices in a real Wayland session. Native mode reads desktop services and can make changes. `--read-only` blocks many actions, but sensitive information can still be visible. Use the [step-by-step trial](https://github.com/W-874/Serial-Experiments-Shell/wiki/First-session) before configuring autostart.
+You can recreate the layout in TOML and keep your compositor shortcuts. SES provides a [set of modules](https://github.com/W-874/Serial-Experiments-Shell/wiki/Modules) with fixed interactions. It does not load Waybar JSONC, CSS widgets or QML components. Keep external tools for custom menus or scripts.
 
-**Why is a gray sun visible on a desktop PC?** With no usable kernel backlight, the default bar can show an inactive brightness icon without a percentage. SES has no DDC/CI support. Use the workstation example or set `brightness = false` in `[modules]`. A confirmed absence of a battery hides its indicator. See [power and brightness](https://github.com/W-874/Serial-Experiments-Shell/wiki/Power).
+### How can I try it without changing device settings?
 
-**Can I run two instances?** Use one daemon per Wayland display. The panel commands address the daemon on the client's display. Check `ses stats` before starting one. Notification and tray ownership can extend across displays sharing a session bus. See [troubleshooting](https://github.com/W-874/Serial-Experiments-Shell/wiki/Troubleshooting).
+Start `ses daemon --read-only`. The bar still shows live readings. You can browse panels and search applications. Device writes, app launches, workspace switching and session actions are blocked. The [panels-only example](https://github.com/W-874/Serial-Experiments-Shell/wiki/First-session#keep-waybar) also keeps the bar out of the way.
 
-**Does SES phone home?** There is no telemetry or built-in update check. A configured sound server can be remote, and launched programs have their own behavior. Review the [data and privacy guide](https://github.com/W-874/Serial-Experiments-Shell/wiki/Security) before sharing diagnostics.
+### Why is the sun gray on my desktop PC?
 
-## Glossary
+The brightness control has no reading, often because there is no kernel backlight. [External monitor brightness](https://github.com/W-874/Serial-Experiments-Shell/wiki/Power) over DDC/CI is unsupported. To remove the button, set `brightness = false` under `[modules]` or use the [workstation layout](https://github.com/W-874/Serial-Experiments-Shell/blob/main/examples/configs/workstation.toml). A confirmed absence of a battery hides its indicator automatically.
 
-| Term | Meaning in SES |
-|---|---|
-| Output | One display advertised by the compositor. Use its name from `ses stats`. |
-| Layer surface | A surface assigned to a desktop layer, such as a bar above normal windows. |
-| Hub | The clock panel with calendar, media and notifications when available. |
-| Control center | A separate panel for device controls, shortcuts and collected items. |
-| OSD | On-screen display, a brief overlay for changes such as volume. |
-| Module | A configurable feature. Some modules have no visible bar entry. |
-| Backend | The part that translates between SES state and native services or simulated devices. |
-| IPC and topic | Local communication between processes and a named state feed, such as `audio`. |
+### Can I start two copies?
+
+One process handles all monitors on a Wayland display. A second display can have its own instance, but both may share a session bus, notification server, tray and launcher history. See [startup](https://github.com/W-874/Serial-Experiments-Shell/wiki/Autostart) for multi-session setups.
+
+### What about resource use?
+
+SES draws on the CPU and waits for events. The clock wakes on the minute. A visible player can update every second. Large wallpapers and more outputs need more memory. Start with the [low-memory example](https://github.com/W-874/Serial-Experiments-Shell/blob/main/examples/configs/low-memory.toml) if that matters on your machine.
+
+### What does SES store or send?
+
+SES has no telemetry or automatic update check. It can remember [launched applications](https://github.com/W-874/Serial-Experiments-Shell/wiki/Launcher) on disk. Clipboard and notification history live in memory when enabled. A configured audio server can be remote, and applications you launch may use the network. See [privacy](https://github.com/W-874/Serial-Experiments-Shell/wiki/Security) for details.

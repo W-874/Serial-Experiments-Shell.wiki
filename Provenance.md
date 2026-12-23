@@ -1,15 +1,15 @@
-<!-- SES Wiki | scripts/wiki.py | sha256=ef4d08bb259aca3c7142cbe1f6b6eb0835c7b7900af09d5104b787fad557d70e | Provenance.md -->
-# Source and asset provenance
+<!-- SES Wiki | scripts/wiki.py | sha256=3193bdbb4f20f62d65ad621d0b6ed3286bf6b672070f949640d339240877d329 | Provenance.md -->
+# Credits, licenses and redistribution
 
-[简体中文](https://github.com/W-874/Serial-Experiments-Shell/wiki/Provenance-zh-CN) · [Developer guide](https://github.com/W-874/Serial-Experiments-Shell/wiki/Development) · [Third-party notices](https://github.com/W-874/Serial-Experiments-Shell/blob/main/THIRD_PARTY_NOTICES.md) · [Cargo inventory](https://github.com/W-874/Serial-Experiments-Shell/wiki/Dependencies)
+[简体中文](https://github.com/W-874/Serial-Experiments-Shell/wiki/Provenance-zh-CN) · [Manual](https://github.com/W-874/Serial-Experiments-Shell/wiki/Home) · [Third-party notices](https://github.com/W-874/Serial-Experiments-Shell/blob/main/THIRD_PARTY_NOTICES.md) · [Dependencies](https://github.com/W-874/Serial-Experiments-Shell/wiki/Dependencies) · [Releases](https://github.com/W-874/Serial-Experiments-Shell/wiki/Releases)
 
-SES releases its own source code and documentation under the **GNU General Public License, version 3 or any later version** ([GPL-3.0-or-later](https://github.com/W-874/Serial-Experiments-Shell/blob/main/LICENSE)). Both [workspace](https://github.com/W-874/Serial-Experiments-Shell/blob/main/Cargo.toml) packages inherit the license and `publish = false`. Third-party works retain their own terms.
+The source and manual use [GPL-3.0-or-later](https://github.com/W-874/Serial-Experiments-Shell/blob/main/LICENSE). Both [workspace packages](https://github.com/W-874/Serial-Experiments-Shell/blob/main/Cargo.toml) inherit that license and `publish = false`. For the complete source tree keep the license, [third-party credits](https://github.com/W-874/Serial-Experiments-Shell/blob/main/THIRD_PARTY_NOTICES.md) and [palette notices](https://github.com/W-874/Serial-Experiments-Shell/blob/main/src/config/theme/NOTICES.txt) together. The tables below identify material with separate terms.
 
-## What travels with the source
+## Source archives and screenshots
 
-The v0.1.0 source archive includes the build definitions, lockfiles, examples, tests and manual. It contains no prebuilt SES executable, vendored crates, system libraries, fonts or icon themes. The [Nix package](https://github.com/W-874/Serial-Experiments-Shell/blob/main/flake.nix) installs `bin/ses`. The optional test shell provides its own fonts and desktop tools.
+The v0.1.0 archive contains build definitions, lockfiles, examples, tests and the manual. You supply the compiler, crates, system libraries, fonts and icon themes. The [Nix package](https://github.com/W-874/Serial-Experiments-Shell/blob/main/flake.nix) installs `bin/ses`. Desktop tools and reference fonts are available separately in the test shell.
 
-When copying the source tree, keep [LICENSE](https://github.com/W-874/Serial-Experiments-Shell/blob/main/LICENSE), [THIRD_PARTY_NOTICES.md](https://github.com/W-874/Serial-Experiments-Shell/blob/main/THIRD_PARTY_NOTICES.md) and [the palette notices](https://github.com/W-874/Serial-Experiments-Shell/blob/main/src/config/theme/NOTICES.txt). If you republish a screenshot separately, include the applicable icon and logo credits, license links and a description of your changes. Check any local wallpaper, cover art, application icons or input method UI before sharing new captures.
+The four `live-*.png` captures in the [gallery](https://github.com/W-874/Serial-Experiments-Shell/wiki/Gallery) show a separate Sway session with real readings. The other examples include isolated test applications and offline previews. When sharing a screenshot separately, keep the applicable icon and logo credits, license links and details of any edits. Check the wallpaper, artwork, application icons and input method window for personal or third-party material.
 
 | Material | Origin and use |
 |---|---|
@@ -19,9 +19,9 @@ When copying the source tree, keep [LICENSE](https://github.com/W-874/Serial-Exp
 | [Visual baselines](https://github.com/W-874/Serial-Experiments-Shell/tree/main/tests/fixtures/screenshots) | The [renderer](https://github.com/W-874/Serial-Experiments-Shell/blob/main/src/preview.rs) draws panels and six review pages from simulated state. The [geometry table](https://github.com/W-874/Serial-Experiments-Shell/blob/main/tests/fixtures/screenshots/geometry.csv) records measurements. The original design PDF and reference images are absent from the archive. |
 | [Wayland captures](https://github.com/W-874/Serial-Experiments-Shell/blob/main/scripts/test-wayland.py) | Tests run on isolated Sway and nested niri. The window-title test shows a foot terminal with scripted input. [Mock media](https://github.com/W-874/Serial-Experiments-Shell/blob/main/src/backend/mock.rs) uses track labels and a placeholder icon. No recordings, cover files or wallpaper images ship with SES. |
 
-## Palettes, fonts and icons
+## Colors and typefaces
 
-The [preset table](https://github.com/W-874/Serial-Experiments-Shell/blob/main/src/config/theme/presets.rs) maps RGB values to SES roles. [Palette previews](https://github.com/W-874/Serial-Experiments-Shell/wiki/Palettes) show each result. `ses theme licenses` displays the MIT and Apache-2.0 notices for these colors only.
+Each [preset](https://github.com/W-874/Serial-Experiments-Shell/blob/main/src/config/theme/presets.rs) assigns colors from a source palette to [interface roles](https://github.com/W-874/Serial-Experiments-Shell/wiki/Palettes). `ses theme licenses` displays the MIT and Apache-2.0 notices for the color data only.
 
 | Source | Terms and mapping |
 |---|---|
@@ -30,6 +30,8 @@ The [preset table](https://github.com/W-874/Serial-Experiments-Shell/blob/main/s
 | [Material Web v0.192](https://github.com/material-components/material-web/tree/86a9ab8b346eb38c333f1fa81d870ef52587fc12/tokens/versions/v0_192) | Apache-2.0, Copyright 2018-2023 Google, Inc. and Copyright 2023 Google LLC. SES uses fixed dark colors, including `secondary80` for success and `tertiary80` for warning. |
 
 [Pixel tests](https://github.com/W-874/Serial-Experiments-Shell/blob/main/scripts/with-test-fonts.sh) verify the local files by SHA-256. The reference text fonts are [JetBrains Mono 2.304](https://github.com/JetBrains/JetBrainsMono/blob/v2.304/OFL.txt) (Copyright 2020 The JetBrains Mono Project Authors) and [Noto Sans CJK 2.004](https://github.com/notofonts/noto-cjk/blob/Sans2.004/LICENSE), both SIL OFL 1.1. JetBrainsMono Nerd Font 3.5.0+2.304 supplies the icons. See its [base font](https://github.com/ryanoasis/nerd-fonts/blob/v3.5.0/src/unpatched-fonts/JetBrainsMono/OFL.txt), [Nerd Fonts licensing](https://github.com/ryanoasis/nerd-fonts/blob/v3.5.0/LICENSE) (Copyright (c) 2014 Ryan L McIntyre) and [glyph license audit](https://github.com/ryanoasis/nerd-fonts/blob/v3.5.0/license-audit.md).
+
+## Icon credits
 
 [SES icon names](https://github.com/W-874/Serial-Experiments-Shell/blob/main/src/render/icon.rs) refer to [Nerd Fonts code points](https://github.com/ryanoasis/nerd-fonts/blob/v3.5.0/glyphnames.json). SES adjusts size, position and color without modifying outlines. The [screenshot credits](https://github.com/W-874/Serial-Experiments-Shell/blob/main/THIRD_PARTY_NOTICES.md) cover the following families.
 
@@ -43,14 +45,14 @@ The [preset table](https://github.com/W-874/Serial-Experiments-Shell/blob/main/s
 
 The [Material Design Icons catalog](https://github.com/Templarian/MaterialDesign-SVG/blob/v7.0.96/meta.json) credits Google, Austin Andrews, Simran, Brooke Clifton, Michael Irigoyen and contributors for the icons used here. The Bluetooth name and logo belong to the [Bluetooth SIG](https://www.bluetooth.com/develop-with-bluetooth/marketing-branding/). Trademarks belong to their respective owners. Credits do not imply endorsement.
 
-## Interfaces and design references
+## Protocols and design references
 
 - SES uses Wayland, calloop and [Smithay Client Toolkit 0.21.1](https://docs.rs/crate/smithay-client-toolkit/0.21.1/source/examples/simple_layer.rs) (MIT, Copyright (c) 2018 Victor Berger) for layer surfaces and shared buffers. The [niri adapter](https://github.com/W-874/Serial-Experiments-Shell/blob/main/src/backend/compositor/niri.rs) reads selected fields of the [niri 26.04 socket protocol](https://docs.rs/niri-ipc/26.4.0/niri_ipc/). The workspace does not link the [GPL-3.0-or-later niri-ipc crate](https://github.com/niri-wm/niri/blob/v26.04/Cargo.toml).
 - [Dux Modular Shell services](https://github.com/duxlabs-dev/dux-shell/tree/e8b7204a3f3feca8d4838b1b31e37f91d40c79ce/quickshell/Services) informed network, Bluetooth, credential and audio interactions. [Version 2.1.2](https://github.com/duxlabs-dev/dux-shell/tree/43255a46ea01e9d0de1fe8ce9897c0d71566b2a8) informed theme behavior. [MIT](https://github.com/duxlabs-dev/dux-shell/blob/v2.1.2/LICENSE), Copyright (c) 2025 Avenge Media LLC. SES includes no DMS Go, QML, templates or assets.
 
-## Audit a build for redistribution
+## Identifying the contents of a build
 
-From the repository root, use Cargo and Python 3.11 or later. The [inventory generator](https://github.com/W-874/Serial-Experiments-Shell/blob/main/scripts/dependencies.py) compares Cargo metadata to [Cargo.lock](https://github.com/W-874/Serial-Experiments-Shell/blob/main/Cargo.lock) across all targets. It preserves upstream license expressions, including older slash notation. The last command narrows the tree to normal dependencies for one Linux target.
+The [inventory](https://github.com/W-874/Serial-Experiments-Shell/wiki/Dependencies) covers all 178 external versions in the v0.1.0 [lockfile](https://github.com/W-874/Serial-Experiments-Shell/blob/main/Cargo.lock), including build, test and platform-specific crates. The [generator](https://github.com/W-874/Serial-Experiments-Shell/blob/main/scripts/dependencies.py) keeps upstream license expressions, including slash notation. To compare that list with the normal dependencies of one target, run these commands from the repository root in Bash with Cargo and Python 3.11 or newer.
 
 ```sh
 cargo fetch --locked
@@ -58,17 +60,19 @@ python3 scripts/dependencies.py | diff -u manual/development/dependencies.md -
 cargo tree --locked --offline --target x86_64-unknown-linux-gnu -p ses -e normal -f '{p} {l}'
 ```
 
-The v0.1.0 lockfile has 178 external package versions, including build, test and target-specific dependencies. A dependency tree alone cannot identify every component shipped in a binary.
+Some crates need a closer look at the source archive or upstream revision.
 
 - [`self_cell` 1.3.0](https://github.com/Voultapher/self_cell/blob/v1.3.0/Cargo.toml) offers `Apache-2.0 OR GPL-2.0-only`. Use its Apache-2.0 option for a GPLv3 build. `unicode-ident` requires [Unicode-3.0](https://www.unicode.org/license.txt) alongside either MIT or Apache-2.0. Keep applicable BSD notices for `arrayref`, `tiny-skia` and `tiny-skia-path`.
 - The HarfRust 0.5.2 crate lacks a top-level license text. Its recorded revision supplies the [MIT license](https://github.com/harfbuzz/harfrust/blob/efdae3142ab76a2f1524d72cff9e3dfdc5afd7ca/LICENSE) (Copyright (c) HarfBuzz developers and Copyright (c) 2020 Yevhenii Reizner). Review HarfBuzz credits and [Unicode data notices](https://www.unicode.org/terms_of_use.html) in its generated tables too.
 - The two Windows GNU import-library crates, `winapi-i686-pc-windows-gnu` and `winapi-x86_64-pc-windows-gnu` 0.4.0, declare `MIT/Apache-2.0` without top-level license files. They are outside the Linux build. If vendoring all targets, review [winapi-rs](https://github.com/retep998/winapi-rs/tree/0.3) and the bundled import libraries separately.
 
-For a Cargo release build, check direct dynamic dependencies with `readelf -d target/release/ses`. For a Nix build, inspect `readelf -d result/bin/ses` and the full closure with `nix path-info -r ./result`. The x86-64 GNU/Linux build reviewed here lists `libpulse`, `libdbus-1`, `libxkbcommon`, `libgcc_s`, `libm` and `libc`.
+### Linked libraries
+
+Inspect `readelf -d target/release/ses` for Cargo or `readelf -d result/bin/ses` and `nix path-info -r ./result` for Nix. The x86-64 GNU/Linux build examined here linked `libpulse`, `libdbus-1`, `libxkbcommon`, `libgcc_s`, `libm` and `libc`. Other builds can differ.
 
 - [libxkbcommon 1.13.2](https://github.com/xkbcommon/libxkbcommon/blob/xkbcommon-1.13.2/LICENSE) has per-file terms, including MIT and HPND variants.
 - [D-Bus 1.16.4](https://dbus.freedesktop.org/releases/dbus/dbus-1.16.4.tar.xz) describes the AFL-2.1 or GPL-2.0-or-later choice and exceptions for individual tools in `COPYING`. [PulseAudio 17.0](https://raw.githubusercontent.com/pulseaudio/pulseaudio/v17.0/LICENSE) distinguishes the LGPL client library from optional server components and explains how the D-Bus choice may affect the client.
 
 If you also ship runtime libraries, include the [glibc notices](https://github.com/bminor/glibc/blob/master/LICENSES) for your version of `libc` and `libm`. For `libgcc_s`, check which files carry the [GCC Runtime Library Exception](https://github.com/gcc-mirror/gcc/blob/releases/gcc-16.2.0/COPYING.RUNTIME). The [Rust copyright guide](https://github.com/rust-lang/rust/blob/1.99.1/COPYRIGHT) identifies `COPYRIGHT-library.html` as the inventory for the standard library.
 
-Before shipping a binary, verify the actual build options and files you supply. Record license choices, collect the required texts and notices, and provide the corresponding source as required by [GPLv3 section 6](https://github.com/W-874/Serial-Experiments-Shell/blob/main/LICENSE). Each distribution needs its own review.
+For a binary distribution, record the selected licenses, package their required texts and notices, and provide corresponding source under [GPLv3 section 6](https://github.com/W-874/Serial-Experiments-Shell/blob/main/LICENSE). Use the files actually shipped as the basis for that review.
